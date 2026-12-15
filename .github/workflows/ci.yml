@@ -38,6 +38,7 @@ jobs:
         run: "tree"
 
   test:
+    name: Run tests
     needs: build
     runs-on: ubuntu-latest
     steps:
@@ -45,6 +46,7 @@ jobs:
         run: echo "Testing!!!"
 
   docker:
+    name: Build Docker image
     needs: test
     runs-on: ubuntu-latest
     steps:
