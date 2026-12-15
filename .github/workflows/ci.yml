@@ -11,8 +11,12 @@ on:
 permissions:
   contents: read
 
+x-skip-internal-pr: &skip-internal-pr
+  github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+
 jobs:
   build:
+    if: *skip-internal-pr
     name: List directory
     runs-on: ubuntu-latest
 
