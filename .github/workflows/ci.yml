@@ -11,12 +11,10 @@ on:
 permissions:
   contents: read
 
-x-skip-internal-pr: &skip-internal-pr
-  github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
 
 jobs:
   build:
-    if: *skip-internal-pr
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
     name: List directory
     runs-on: ubuntu-latest
 
@@ -38,3 +36,17 @@ jobs:
 
       - name: List files
         run: "tree"
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Echo test
+        run: echo "Testing!!!"
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Echo DOCKER
+        run: echo "DOCKER DOCKER!!!"
