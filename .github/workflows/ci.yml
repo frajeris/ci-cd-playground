@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Echo test
-        run: echo "Testing!!! ee"
+        run: echo "Testing!!! eeee"
 
   docker:
     name: Build Docker image
