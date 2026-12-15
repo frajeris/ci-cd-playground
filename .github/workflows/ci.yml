@@ -11,8 +11,10 @@ on:
 permissions:
   contents: read
 
+
 jobs:
   build:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
     name: List directory
     runs-on: ubuntu-latest
 
@@ -34,3 +36,19 @@ jobs:
 
       - name: List files
         run: "tree"
+
+  test:
+    name: Run tests
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Echo test
+        run: echo "Testing!!!"
+
+  docker:
+    name: Build Docker image
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Echo DOCKER
+        run: echo "DOCKER DOCKER!!!"
