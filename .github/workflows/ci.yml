@@ -47,6 +47,7 @@ jobs:
 
   docker:
     name: Build Docker image
+    if: github.event_name == 'push'
     needs: test
     runs-on: ubuntu-latest
     steps:
